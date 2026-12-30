@@ -21,6 +21,7 @@ public class FilmService {
     private final AtomicLong nextId = new AtomicLong();
 
     public List<Film> getAll() {
+        log.info("Запрошен список всех фильмов");
         return List.copyOf(films.values());
     }
 
@@ -39,7 +40,7 @@ public class FilmService {
             throw new ValidationException("Требуется id");
         }
         if (films.replace(id, film) == null) {
-            throw new NotFoundException("Фильм не найден");
+            throw new NotFoundException("Фильм с id=" + id + " не найден");
         }
         log.info("Обновлён фильм id={}", id);
         return film;

@@ -32,4 +32,10 @@ public class ValidationHandler {
         log.warn("Тело запроса отсутствует или содержит некорректный JSON");
         return ResponseEntity.badRequest().body(List.of("Проверьте тело запроса и формат полей"));
     }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<List<String>> handleException(Exception exception) {
+        log.error("Внутренняя ошибка сервера", exception);
+        return ResponseEntity.internalServerError().body(List.of("Внутренняя ошибка сервера"));
+    }
 }

@@ -21,6 +21,7 @@ public class UserService {
     private final AtomicLong nextId = new AtomicLong();
 
     public List<User> getAll() {
+        log.info("Запрошен список всех пользователей");
         return List.copyOf(users.values());
     }
 
@@ -41,7 +42,7 @@ public class UserService {
         }
         user.useLoginIfNameBlank();
         if (users.replace(id, user) == null) {
-            throw new NotFoundException("Пользователь не найден");
+            throw new NotFoundException("Пользователь с id=" + id + " не найден");
         }
         log.info("Обновлён пользователь id={}", id);
         return user;
