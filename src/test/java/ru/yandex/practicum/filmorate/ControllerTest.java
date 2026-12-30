@@ -36,9 +36,8 @@ class ControllerTest {
 
     @Test
     void rejectUpdateWithoutId() throws Exception {
-        String user = """
-                {"login":"alex","email":"a@example.org","birthday":"2000-01-01"}
-                """;
+        String user = "{\"login\":\"alex\",\"email\":\"a@example.org\", "
+                + "\"birthday\":\"2000-01-01\"}";
         mvc.perform(put("/users").contentType(APPLICATION_JSON).content(user))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$[0]").value("Требуется id"));
@@ -46,9 +45,8 @@ class ControllerTest {
 
     @Test
     void createUpdateAndListFilms() throws Exception {
-        String film = """
-                {"id":%d,"name":"Film","description":"","releaseDate":"1895-12-28","duration":%d}
-                """;
+        String film = "{\"id\":%d,\"name\":\"Film\",\"description\":\"\", "
+                + "\"releaseDate\":\"1895-12-28\",\"duration\":%d}";
         mvc.perform(post("/films").contentType(APPLICATION_JSON).content(film.formatted(99, 1)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value(1));
@@ -60,9 +58,8 @@ class ControllerTest {
 
     @Test
     void defaultNameAndRejectUnknownUser() throws Exception {
-        String user = """
-                {"id":99,"login":"alex","email":"a@example.org","birthday":"2000-01-01","name":" "}
-                """;
+        String user = "{\"id\":99,\"login\":\"alex\",\"email\":\"a@example.org\", "
+                + "\"birthday\":\"2000-01-01\",\"name\":\" \"}";
         mvc.perform(put("/users").contentType(APPLICATION_JSON).content(user))
                 .andExpect(status().isNotFound());
         mvc.perform(post("/users").contentType(APPLICATION_JSON).content(user))

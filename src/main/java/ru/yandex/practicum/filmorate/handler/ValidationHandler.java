@@ -14,7 +14,7 @@ import java.util.List;
 @Slf4j
 @RestControllerAdvice
 public class ValidationHandler {
-    
+
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<List<String>> handleValidation(ValidationException exception) {
         log.warn("Ошибка валидации: {}", exception.getMessage());
