@@ -9,6 +9,8 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.Set;
+import java.util.concurrent.ConcurrentSkipListSet;
 
 @Data
 public class Film {
@@ -16,6 +18,9 @@ public class Film {
     private static final LocalDate FIRST_RELEASE = LocalDate.of(1895, 12, 28);
 
     private Long id;
+
+    @JsonIgnore
+    private Set<Long> likes = new ConcurrentSkipListSet<>();
 
     @NotBlank
     private String name;
