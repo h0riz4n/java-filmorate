@@ -1,0 +1,54 @@
+package ru.yandex.practicum.filmorate.storage.user;
+
+import org.springframework.stereotype.Component;
+import ru.yandex.practicum.filmorate.exception.NotFoundException;
+import ru.yandex.practicum.filmorate.model.User;
+
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+@Component
+public class InMemoryUserStorage implements UserStorage {
+    private final Map<Long, User> users = new ConcurrentSkipListMap<>();
+    private final AtomicLong nextId = new AtomicLong();
+
+    @Override
+    public List<User> getAll() {
+        return List.copyOf(users.values());
+    }
+
+    @Override
+    public User getById(long id) {
+        User user = users.get(id);
+        if (user == null) {
+            throw new NotFoundException("Пользователь с id=" + id + " не найден");
+        }
+        return user;
+    }
+
+    @Override
+    public User create(User user) {
+        user.setId(nextId.incrementAndGet());
+        users.put(user.getId(), user);
+        return user;
+    }
+
+    @Override
+    public User update(User user) {
+        User current = getById(user.getId());
+        user.setFriends(current.getFriends());
+        if (users.replace(user.getId(), user) == null) {
+            throw new NotFoundException("Пользователь с id=" + user.getId() + " не найден");
+        }
+        return user;
+    }
+
+    @Override
+    public void delete(long id) {
+        if (users.remove(id) == null) {
+            throw new NotFoundException("Пользователь с id=" + id + " не найден");
+        }
+    }
+}
